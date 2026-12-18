@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#f7f5ee" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <title>有人 APP</title>
-    <link rel="stylesheet" href="styles.css" />
+    <title>有人｜先交给 Agent，真人按需加入</title>
+    <link rel="stylesheet" href="styles.css?v=20261218-no-profile-ratings" />
   </head>
   <body>
     <svg class="svg-sprite" aria-hidden="true">
@@ -56,10 +56,10 @@
             </header>
 
             <section class="instinct-welcome app-padding" id="home-welcome">
-              <div class="capability-line"><span class="agent-dot">✦</span><span>Agent</span><i>＋</i><span class="human-dot"><img src="assets/avatar-yining.svg" alt="" /></span><span>真人</span></div>
-              <h1>你想完成什么？</h1>
-              <p>告诉我目标。我会先帮你推进，<br />需要经验或行动时，再把合适的人带进来。</p>
-              <button class="discovery-bridge" data-go="plaza"><span class="bridge-people"><img src="assets/avatar-yining.svg" alt="" /><img src="assets/avatar-mei.svg" alt="" /><img src="assets/avatar-zhou.svg" alt="" /></span><span><b>服务广场</b><small>看看今天有哪些真人能力可以调用</small></span><svg><use href="#i-arrow"></use></svg></button>
+              <div class="capability-line"><span class="agent-dot">✦</span><span>Agent 先开始</span><i>→</i><span class="human-dot"><img src="assets/avatar-yining.svg" alt="" /></span><span>真人按需加入</span></div>
+              <h1>先把事情交给 Agent</h1>
+              <p>当事情需要经验、行动或责任时，<br />再让合适的人加入。</p>
+              <button class="discovery-bridge" data-go="plaza"><span class="bridge-people"><img src="assets/avatar-yining.svg" alt="" /><img src="assets/avatar-mei.svg" alt="" /><img src="assets/avatar-zhou.svg" alt="" /></span><span><b>浏览真人能力</b><small>如果你已经知道需要哪类人</small></span><svg><use href="#i-arrow"></use></svg></button>
               <div class="quiet-prompts" aria-label="可以这样开始">
                 <button data-search="帮我优化英文简历，明天要投递"><span>帮我优化英文简历，明天要投递</span><svg><use href="#i-arrow"></use></svg></button>
                 <button data-search="下周去香港看房，帮我安排半天行程"><span>下周去香港看房，帮我安排半天行程</span><svg><use href="#i-arrow"></use></svg></button>
@@ -73,9 +73,9 @@
               <article class="agent-response">
                 <header><span class="agent-orb"><svg><use href="#i-spark"></use></svg></span><div><b>有人 Agent</b><small><i></i> 正在执行</small></div></header>
                 <p id="ai-result-copy">我先梳理需求和可执行步骤，再判断哪些部分需要真人参与。</p>
-                <div class="action-plan"><span class="done"><i>✓</i><b>理解目标和限制</b></span><span class="active"><i></i><b>整理执行方案</b><em>进行中</em></span><span><i>3</i><b>需要时邀请真人</b></span></div>
+                <div class="action-plan"><span class="done"><i>✓</i><b>Agent 理解目标</b></span><span class="active"><i></i><b>Agent 正在推进</b><em>进行中</em></span><span><i>3</i><b>需要时邀请真人</b></span></div>
                 <div class="human-handoff">
-                  <div class="handoff-label"><span><i></i> 这一步适合真人完成</span><small>你确认后才会发起服务</small></div>
+                  <div class="handoff-label"><span><i></i> 这一步需要真人加入</span><small id="handoff-reason">经验判断 · 需要资深产品策略判断 · 你确认后才会发起服务</small></div>
                   <button class="inline-person" data-go="provider"><img src="assets/avatar-yining.svg" alt="林一宁" /><span><b>林一宁 <i>✓</i></b><small>产品策略师 · 4.96 分</small></span><em>适合度 96%</em><svg><use href="#i-chevron"></use></svg></button>
                 </div>
               </article>
@@ -85,7 +85,7 @@
           <div class="instinct-composer-wrap">
             <form class="instinct-composer" id="ai-search-form">
               <textarea id="ai-search-input" rows="1" aria-label="输入你的指令" placeholder="交代一件事…"></textarea>
-              <div class="composer-tools"><div><button type="button" class="composer-plus" aria-label="添加附件"><svg><use href="#i-plus"></use></svg></button><button type="button" class="mode-pill"><svg><use href="#i-spark"></use></svg> Agent + 人</button></div><div><button type="button" class="composer-mic" aria-label="语音输入"><svg><use href="#i-mic"></use></svg></button><button type="submit" class="composer-send" aria-label="发送指令"><svg><use href="#i-arrow"></use></svg></button></div></div>
+              <div class="composer-tools"><div><button type="button" class="composer-plus" aria-label="添加附件"><svg><use href="#i-plus"></use></svg></button><button type="button" class="mode-pill"><svg><use href="#i-spark"></use></svg> Agent 先行</button></div><div><button type="button" class="composer-mic" aria-label="语音输入"><svg><use href="#i-mic"></use></svg></button><button type="submit" class="composer-send" aria-label="发送指令"><svg><use href="#i-arrow"></use></svg></button></div></div>
             </form>
             <small>真人服务需要你的确认 · 资金由平台托管</small>
           </div>
@@ -127,7 +127,7 @@
 
             <div class="me-preview-mode" data-me-mode="preview" hidden>
               <section class="my-preview-hero"><div class="my-preview-pattern"><i></i><span>AI × HUMAN</span><b>让好的想法，<br />真正发生。</b></div></section>
-              <section class="my-public-summary app-padding"><div class="my-public-avatar"><img src="assets/avatar-alex.svg" alt="Tim" /><span>可合作</span></div><div class="my-public-name"><h1>Tim</h1><i>✓ 已认证</i></div><p>AI 产品设计者 · 连续创业者 · 人机协作研究者</p><div class="my-public-meta"><span><svg><use href="#i-map"></use></svg> 香港</span><span>中文 / English</span><span><i></i> 通常 2 小时内回复</span></div><div class="my-public-stats"><span><b>4.9</b><small>合作评价</small></span><span><b>36</b><small>完成项目</small></span><span><b>12</b><small>长期协作者</small></span></div><button class="my-agent-entry" id="open-my-agent"><span><img src="assets/avatar-alex.svg" alt="Tim" /><i>✦</i></span><span><b>先和 Tim 的分身聊聊</b><small>了解他的经验、服务和合作方式</small></span><svg><use href="#i-message"></use></svg></button></section>
+              <section class="my-public-summary app-padding"><div class="my-public-avatar"><img src="assets/avatar-alex.svg" alt="Tim" /><span>可合作</span></div><div class="my-public-name"><h1>Tim</h1><i>✓ 已认证</i></div><p>AI 产品设计者 · 连续创业者 · 人机协作研究者</p><div class="my-public-meta"><span><svg><use href="#i-map"></use></svg> 香港</span><span>中文 / English</span><span><i></i> 通常 2 小时内回复</span></div><button class="my-agent-entry" id="open-my-agent"><span><img src="assets/avatar-alex.svg" alt="Tim" /><i>✦</i></span><span><b>先和 Tim 的分身聊聊</b><small>了解他的经验、服务和合作方式</small></span><svg><use href="#i-message"></use></svg></button></section>
 
               <section class="my-public-section app-padding"><div class="my-public-section-title"><span>ABOUT</span><h2>关于 Tim</h2></div><p class="my-public-about">我关注人和 Agent 如何真正一起完成事情。过去十年，我做过产品、创业和服务设计，现在把这些经验用于帮助团队找到 AI 产品的真实价值与下一步。</p><div class="my-public-tags"><span>AI 产品策略</span><span>服务设计</span><span>创业验证</span><span>人机协作</span></div></section>
 
@@ -142,11 +142,10 @@
 
         <section class="app-screen profile-screen provider-screen" data-screen="provider" hidden>
           <div class="screen-scroll profile-scroll"><div class="profile-hero"><div class="native-topbar floating-topbar"><button data-go="discover" aria-label="返回任务"><svg><use href="#i-back"></use></svg></button><span class="provider-page-label">服务者主页</span><div><button aria-label="分享服务者主页"><svg><use href="#i-share"></use></svg></button><button aria-label="更多"><svg><use href="#i-more"></use></svg></button></div></div><div class="profile-pattern"><i></i><b>把复杂的事，<br />一起想明白。</b></div></div>
-            <section class="profile-summary app-padding"><div class="profile-photo"><img src="assets/avatar-yining.svg" alt="林一宁" /><span>在线</span></div><div class="profile-actions"><button class="follow-button">＋ 关注</button><button class="share-button" aria-label="分享"><svg><use href="#i-share"></use></svg></button></div><div class="profile-name-line"><h1>林一宁</h1><span>✓ 已认证</span></div><p class="profile-role">产品策略师 · 创业教练 · 前 IDEO 设计负责人</p><div class="profile-meta"><span><svg><use href="#i-map"></use></svg> 香港</span><span>中文 / English</span><span><i></i> 1 小时内回复</span></div><div class="profile-stats"><div><b>4.96</b><small>126 条评价</small></div><div><b>318</b><small>完成服务</small></div><div><b>42%</b><small>再次预约</small></div></div><button class="agent-entry" id="open-agent"><span class="agent-face"><img src="assets/avatar-yining.svg" alt="" /><i>✦</i></span><span><b>先问问一宁的 AI 分身</b><small>了解服务、价格和时间，随时回复</small></span><svg><use href="#i-message"></use></svg></button></section>
-            <div class="profile-tabs app-padding" role="tablist" aria-label="主页内容"><button class="active" data-profile-tab="services">服务</button><button data-profile-tab="about">关于</button><button data-profile-tab="reviews">评价 126</button></div>
+            <section class="profile-summary app-padding"><div class="profile-photo"><img src="assets/avatar-yining.svg" alt="林一宁" /><span>在线</span></div><div class="profile-actions"><button class="follow-button">＋ 关注</button><button class="share-button" aria-label="分享"><svg><use href="#i-share"></use></svg></button></div><div class="profile-name-line"><h1>林一宁</h1><span>✓ 已认证</span></div><p class="profile-role">产品策略师 · 创业教练 · 前 IDEO 设计负责人</p><div class="profile-meta"><span><svg><use href="#i-map"></use></svg> 香港</span><span>中文 / English</span><span><i></i> 1 小时内回复</span></div><button class="agent-entry" id="open-agent"><span class="agent-face"><img src="assets/avatar-yining.svg" alt="" /><i>✦</i></span><span><b>先问问一宁的 AI 分身</b><small>了解服务、价格和时间，随时回复</small></span><svg><use href="#i-message"></use></svg></button></section>
+            <div class="profile-tabs app-padding" role="tablist" aria-label="主页内容"><button class="active" data-profile-tab="services">服务</button><button data-profile-tab="about">关于</button></div>
             <div class="profile-panel" data-profile-panel="services"><section class="profile-block app-padding"><div class="section-title"><div><span>可以一起做的事</span><h2>我的服务</h2></div></div><button class="mobile-service-card featured" data-go="service"><span class="service-badge">最受欢迎</span><h3>60 分钟产品方向诊断</h3><p>带着一个真实问题来，离开时带走一张清晰的行动地图。</p><div class="service-specs"><span><svg><use href="#i-video"></use></svg> 在线</span><span><svg><use href="#i-clock"></use></svg> 60 分钟</span><span><svg><use href="#i-file"></use></svg> 行动纪要</span></div><footer><span><small>一次服务</small><b>¥899</b></span><i><svg><use href="#i-chevron"></use></svg></i></footer></button><button class="mobile-service-card" data-go="service"><h3>创业想法快速验证</h3><p>2 次深聊 + 轻量用户研究，判断想法是否值得继续投入。</p><div class="service-specs"><span><svg><use href="#i-clock"></use></svg> 7 天</span><span><svg><use href="#i-file"></use></svg> 验证报告</span></div><footer><span><small>项目价</small><b>¥2,999</b></span><i><svg><use href="#i-chevron"></use></svg></i></footer></button><button class="mobile-service-card" data-go="service"><h3>产品经理职业陪跑</h3><p>连续四周，围绕真实工作挑战建立判断力与表达力。</p><div class="service-specs"><span><svg><use href="#i-calendar"></use></svg> 每周一次</span><span><svg><use href="#i-clock"></use></svg> 4 周</span></div><footer><span><small>四周计划</small><b>¥4,800</b></span><i><svg><use href="#i-chevron"></use></svg></i></footer></button></section></div>
             <div class="profile-panel app-padding" data-profile-panel="about" hidden><section class="text-card"><h2>关于我</h2><p>我帮助处在“想法很多，但不知道下一步”的创业者和产品人，把复杂问题变成一张清晰、可以行动的地图。</p><p>过去 10 年，我在 IDEO、腾讯和早期创业团队做过产品策略与服务设计。我的方式不是给标准答案，而是陪你找到最适合自己的判断。</p><div class="credential"><span>✓</span><div><b>履历已经平台核验</b><small>IDEO U 认证教练</small></div></div></section></div>
-            <div class="profile-panel app-padding" data-profile-panel="reviews" hidden><section class="rating-card"><div><b>4.96</b><span>★★★★★</span><small>来自 126 个真实订单</small></div><blockquote>“一宁帮我把三个月没想明白的问题，拆成了三个可以验证的假设。聊完第二天，我就知道该先做什么。”</blockquote><footer><span>J</span><div><b>Jasper</b><small>AI 创业者 · 已完成服务</small></div></footer></section></div>
           </div><div class="profile-cta"><button id="cta-agent"><svg><use href="#i-message"></use></svg><span>问分身</span></button><button class="primary-cta" data-go="service">预约服务</button></div>
         </section>
 
@@ -188,6 +187,6 @@
       </section>
       <div class="app-toast" id="toast" role="status"><span>✓</span><b>已保存</b></div>
     </div>
-    <script src="app.js"></script>
+    <script src="app.js?v=20261218-no-profile-ratings"></script>
   </body>
 </html>

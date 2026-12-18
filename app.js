@@ -37,7 +37,7 @@
       }
     });
     const providerName = $(".profile-name-line h1")?.textContent || "服务者";
-    const titles = { discover: "有人｜把事情交给 Agent 和人", plaza: "服务广场｜有人", me: "我的｜有人", provider: `${providerName}的服务者主页｜有人`, service: "预约服务｜有人" };
+    const titles = { discover: "有人｜先交给 Agent，真人按需加入", plaza: "服务广场｜有人", me: "我的｜有人", provider: `${providerName}的服务者主页｜有人`, service: "预约服务｜有人" };
     document.title = titles[state.route];
   }
 
@@ -185,9 +185,10 @@
   };
 
   const peopleForTask = [
-    { match: /简历|面试|求职/, ...providers.may },
-    { match: /香港|看房|陪同|拍摄/, ...providers.zhou },
-    { match: /.*/, ...providers.yining },
+    { match: /简历|面试|求职/, reason: "经验判断 · 需要招聘视角校准表达", ...providers.may },
+    { match: /税|财务|财税|公司注册|跨境收款/, reason: "责任判断 · 需要持证专业人士核对关键风险", ...providers.jia },
+    { match: /香港|看房|陪同|拍摄/, reason: "线下行动 · 需要有人到场查看与记录", ...providers.zhou },
+    { match: /.*/, reason: "经验判断 · 需要资深产品策略判断", ...providers.yining },
   ];
 
   function applyProvider(providerId) {
@@ -207,16 +208,10 @@
     meta[0].innerHTML = `<svg><use href="#i-map"></use></svg> ${provider.location}`;
     meta[1].textContent = provider.languages;
     meta[2].innerHTML = `<i></i> ${provider.response}`;
-    const stats = $$(".profile-stats > div", screen);
-    $("b", stats[0]).textContent = provider.rating;
-    $("small", stats[0]).textContent = `${provider.reviews} 条评价`;
-    $("b", stats[1]).textContent = provider.completed;
-    $("b", stats[2]).textContent = provider.repeat;
     const agentImage = $(".agent-face img", screen);
     agentImage.src = provider.image;
     agentImage.alt = provider.name;
     $(".agent-entry > span:nth-child(2) b", screen).textContent = provider.agentLabel;
-    $$('[data-profile-tab]', screen)[2].textContent = `评价 ${provider.reviews}`;
     const serviceCards = $$(".mobile-service-card", screen);
     provider.services.forEach((service, index) => {
       const card = serviceCards[index];
@@ -230,13 +225,6 @@
     aboutParagraphs[0].textContent = provider.about[0];
     aboutParagraphs[1].textContent = provider.about[1];
     $(".credential small", screen).textContent = provider.credential;
-    $(".rating-card > div > b", screen).textContent = provider.rating;
-    $(".rating-card > div > small", screen).textContent = `来自 ${provider.reviews} 个真实订单`;
-    $(".rating-card blockquote", screen).textContent = provider.review;
-    const reviewer = $(".rating-card footer", screen);
-    $("footer > span", $(".rating-card", screen)).textContent = provider.reviewer[0];
-    $("b", reviewer).textContent = provider.reviewer[1];
-    $("small", reviewer).textContent = provider.reviewer[2];
     $("#agent-title").textContent = `${provider.name}的 AI 分身`;
     $(".agent-sheet .agent-avatar img").src = provider.image;
     $(".agent-note").textContent = `我了解${provider.name}的经历、方法和服务。预约前有什么想问的，先问我吧。`;
@@ -311,6 +299,7 @@
     $("b", personCard).innerHTML = `${person.name} <i>✓</i>`;
     $("small", personCard).textContent = person.shortRole;
     $("em", personCard).textContent = person.fit;
+    $("#handoff-reason").textContent = `${person.reason} · 你确认后才会发起服务`;
     personCard.dataset.providerId = person.id;
     searchInput.value = "";
     searchInput.style.height = "";
