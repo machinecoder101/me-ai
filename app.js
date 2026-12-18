@@ -495,6 +495,7 @@
   }
 
   meModeToggle.addEventListener("click", () => setMeMode(state.meMode === "owner" ? "preview" : "owner"));
+  $("#share-my-home").addEventListener("click", () => showToast("主页分享链接已准备好"));
   $("#owner-preview-shortcut").addEventListener("click", () => setMeMode("preview"));
   $$('[data-owner-action]').forEach((button) => {
     button.addEventListener("click", () => showToast(`${button.dataset.ownerAction}已打开`));

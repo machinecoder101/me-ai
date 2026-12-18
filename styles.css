@@ -577,12 +577,15 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .provider-page-label { align-self: center; justify-self: center; font-size: 10px; font-weight: 700; }
 
 /* My homepage has two explicit states: private owner tools and public visitor preview. */
-.me-topbar { z-index: 30; }
+.me-topbar { z-index: 30; grid-template-columns: 48px 1fr 112px; }
+.me-topbar > div { gap: 6px; }
+.me-topbar .me-share-button { width: 32px; height: 32px; border: 1px solid #d9dbd3; background: var(--surface); box-shadow: 0 3px 9px rgba(23,33,29,.04); }
+.me-topbar .me-share-button svg { width: 13px; height: 13px; }
 .me-topbar .me-mode-toggle { display: flex; align-items: center; justify-content: center; gap: 4px; width: auto; min-width: 57px; height: 32px; padding: 0 9px; border: 1px solid #d9dbd3; border-radius: 99px; color: var(--green); background: var(--surface); box-shadow: 0 3px 9px rgba(23,33,29,.04); font-size: 8px; font-weight: 750; }
 .me-topbar .me-mode-toggle svg { width: 12px; height: 12px; }
 .me-owner-mode, .me-preview-mode { animation: fade-in 180ms ease both; }
 
-.owner-overview { display: grid; grid-template-columns: 59px minmax(0,1fr) 34px; align-items: center; gap: 11px; padding-top: 18px; padding-bottom: 17px; }
+.owner-overview { display: grid; grid-template-columns: 59px minmax(0,1fr); align-items: center; gap: 11px; padding-top: 18px; padding-bottom: 17px; }
 .owner-avatar { position: relative; width: 57px; height: 57px; }
 .owner-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; border: 3px solid var(--surface); border-radius: 19px; background: #dac8eb; box-shadow: 0 5px 15px rgba(23,33,29,.1), 0 0 0 1px var(--line); }
 .owner-avatar i { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border: 2px solid var(--paper); border-radius: 50%; background: #2f805d; }
@@ -590,12 +593,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .owner-overview > div:nth-child(2) > span { color: var(--green); font-size: 7px; font-weight: 750; }
 .owner-overview h1 { margin: 2px 0 1px; font-size: 20px; letter-spacing: -.04em; }
 .owner-overview p { margin: 0; color: var(--muted); font-size: 7px; }
-.owner-overview > button { display: grid; place-items: center; width: 33px; height: 33px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.owner-overview > button svg { width: 14px; }
-.owner-progress { grid-column: 2 / 4; height: 4px; overflow: hidden; margin-top: -3px; border-radius: 99px; background: #e3e3dc; }
+.owner-progress { grid-column: 2 / 3; height: 4px; overflow: hidden; margin-top: -3px; border-radius: 99px; background: #e3e3dc; }
 .owner-progress i { display: block; width: 82%; height: 100%; border-radius: inherit; background: var(--green); }
 
-.owner-visitor-card { position: relative; margin: 2px 20px 0; padding: 17px; overflow: hidden; border-radius: 20px; color: #fff; background: linear-gradient(145deg, #19372d, #2d6652); box-shadow: 0 10px 25px rgba(23,54,44,.14); }
+.owner-visitor-card { position: relative; margin: 14px 20px 0; padding: 17px; overflow: hidden; border-radius: 20px; color: #fff; background: linear-gradient(145deg, #19372d, #2d6652); box-shadow: 0 10px 25px rgba(23,54,44,.14); }
 .owner-visitor-card::after { position: absolute; top: -55px; right: -37px; width: 150px; height: 150px; border: 1px solid rgba(201,244,90,.26); border-radius: 50%; content: ""; }
 .owner-visitor-card > header { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
 .owner-visitor-card > header > span { display: flex; align-items: center; gap: 5px; color: var(--lime); font-size: 8px; font-weight: 750; }
@@ -644,7 +645,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .owner-edit-grid b { font-size: 9px; }
 .owner-edit-grid small { overflow: hidden; color: var(--muted); font-size: 6px; text-overflow: ellipsis; white-space: nowrap; }
 
-.owner-wallet { margin: 25px 20px 0; padding: 17px; border-radius: 19px; color: #fff; background: var(--ink); }
+.owner-wallet { margin: 2px 20px 0; padding: 17px; border-radius: 19px; color: #fff; background: var(--ink); }
 .owner-wallet > div { display: flex; align-items: center; justify-content: space-between; }
 .owner-wallet > div > span { display: flex; align-items: center; gap: 5px; color: var(--lime); font-size: 8px; font-weight: 750; }
 .owner-wallet > div svg { width: 13px; height: 13px; }
