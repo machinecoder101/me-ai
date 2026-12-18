@@ -298,7 +298,11 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .handoff-label > span { display: flex; align-items: center; gap: 5px; font-size: 8px; font-weight: 700; }
 .handoff-label > span i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 .handoff-label > small { color: var(--muted); font-size: 6px; }
-.inline-person { display: grid; grid-template-columns: 39px 1fr auto 13px; align-items: center; gap: 8px; width: 100%; padding: 9px; border-radius: 11px; background: rgba(255,255,255,.82); text-align: left; }
+.handoff-choice-meta { display: flex; align-items: center; justify-content: space-between; margin: 0 1px 7px; color: var(--ink-2); font-size: 6px; font-weight: 700; }
+.handoff-choice-meta small { color: var(--muted); font-size: 6px; font-weight: 500; }
+.handoff-candidates { display: grid; grid-auto-columns: minmax(238px, 88%); grid-auto-flow: column; gap: 8px; overflow-x: auto; margin-right: -12px; padding-right: 12px; scroll-padding-left: 0; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.handoff-candidates::-webkit-scrollbar { display: none; }
+.inline-person { display: grid; grid-template-columns: 39px minmax(0,1fr) auto 13px; align-items: center; gap: 8px; width: 100%; padding: 9px; border: 1px solid rgba(215,228,190,.7); border-radius: 11px; background: rgba(255,255,255,.86); text-align: left; scroll-snap-align: start; }
 .inline-person img { width: 39px; height: 39px; object-fit: cover; object-position: center 20%; border-radius: 50%; background: #b9dbca; }
 .inline-person > span { display: flex; min-width: 0; flex-direction: column; }
 .inline-person b { font-size: 9px; }

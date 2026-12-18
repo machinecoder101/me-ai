@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>有人｜先交给 Agent，真人按需加入</title>
-    <link rel="stylesheet" href="styles.css?v=20261218-no-profile-ratings" />
+    <link rel="stylesheet" href="styles.css?v=20261218-multi-candidates" />
   </head>
   <body>
     <svg class="svg-sprite" aria-hidden="true">
@@ -76,7 +76,12 @@
                 <div class="action-plan"><span class="done"><i>✓</i><b>Agent 理解目标</b></span><span class="active"><i></i><b>Agent 正在推进</b><em>进行中</em></span><span><i>3</i><b>需要时邀请真人</b></span></div>
                 <div class="human-handoff">
                   <div class="handoff-label"><span><i></i> 这一步需要真人加入</span><small id="handoff-reason">经验判断 · 需要资深产品策略判断 · 你确认后才会发起服务</small></div>
-                  <button class="inline-person" data-go="provider"><img src="assets/avatar-yining.svg" alt="林一宁" /><span><b>林一宁 <i>✓</i></b><small>产品策略师 · 4.96 分</small></span><em>适合度 96%</em><svg><use href="#i-chevron"></use></svg></button>
+                  <div class="handoff-choice-meta"><span>3 位候选人 · 按适合度排序</span><small>左右滑动比较</small></div>
+                  <div class="handoff-candidates" id="handoff-candidates" aria-label="推荐真人候选人">
+                    <button class="inline-person" data-go="provider" data-provider-id="yining"><img src="assets/avatar-yining.svg" alt="林一宁" /><span><b>林一宁 <i>✓</i></b><small>产品策略师 · 4.96 分</small></span><em>适合度 96%</em><svg><use href="#i-chevron"></use></svg></button>
+                    <button class="inline-person" data-go="provider" data-provider-id="nina"><img src="assets/avatar-nina.svg" alt="Nina 吴" /><span><b>Nina 吴 <i>✓</i></b><small>内容策略师 · 4.91 分</small></span><em>适合度 91%</em><svg><use href="#i-chevron"></use></svg></button>
+                    <button class="inline-person" data-go="provider" data-provider-id="lan"><img src="assets/avatar-lan.svg" alt="阿岚" /><span><b>阿岚 <i>✓</i></b><small>品牌设计师 · 4.95 分</small></span><em>适合度 94%</em><svg><use href="#i-chevron"></use></svg></button>
+                  </div>
                 </div>
               </article>
             </section>
@@ -187,6 +192,6 @@
       </section>
       <div class="app-toast" id="toast" role="status"><span>✓</span><b>已保存</b></div>
     </div>
-    <script src="app.js?v=20261218-no-profile-ratings"></script>
+    <script src="app.js?v=20261218-multi-candidates"></script>
   </body>
 </html>

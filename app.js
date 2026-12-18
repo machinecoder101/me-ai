@@ -185,10 +185,10 @@
   };
 
   const peopleForTask = [
-    { match: /简历|面试|求职/, reason: "经验判断 · 需要招聘视角校准表达", ...providers.may },
-    { match: /税|财务|财税|公司注册|跨境收款/, reason: "责任判断 · 需要持证专业人士核对关键风险", ...providers.jia },
-    { match: /香港|看房|陪同|拍摄/, reason: "线下行动 · 需要有人到场查看与记录", ...providers.zhou },
-    { match: /.*/, reason: "经验判断 · 需要资深产品策略判断", ...providers.yining },
+    { match: /简历|面试|求职/, reason: "经验判断 · 需要招聘视角校准表达", candidates: [{ id: "may", fit: "适合度 97%" }, { id: "ken", fit: "适合度 92%" }, { id: "nina", fit: "适合度 87%" }] },
+    { match: /税|财务|财税|公司注册|跨境收款/, reason: "责任判断 · 需要持证专业人士核对关键风险", candidates: [{ id: "jia", fit: "适合度 97%" }, { id: "yining", fit: "适合度 86%" }, { id: "zhou", fit: "适合度 81%" }] },
+    { match: /香港|看房|陪同|拍摄/, reason: "线下行动 · 需要有人到场查看与记录", candidates: [{ id: "zhou", fit: "适合度 96%" }, { id: "sofia", fit: "适合度 89%" }, { id: "jia", fit: "适合度 83%" }] },
+    { match: /.*/, reason: "经验判断 · 需要资深产品策略判断", candidates: [{ id: "yining", fit: "适合度 96%" }, { id: "nina", fit: "适合度 90%" }, { id: "lan", fit: "适合度 86%" }] },
   ];
 
   function applyProvider(providerId) {
@@ -290,17 +290,12 @@
       searchInput.focus();
       return;
     }
-    const person = peopleForTask.find((item) => item.match.test(clean));
-    const personCard = $(".inline-person");
+    const taskMatch = peopleForTask.find((item) => item.match.test(clean));
+    const candidates = taskMatch.candidates.map((candidate) => ({ ...providers[candidate.id], fit: candidate.fit }));
     $("#instruction-echo").textContent = clean;
     $("#ai-result-copy").textContent = "我先把目标拆成可执行步骤。研究和整理由 Agent 推进；需要判断、线下行动或承担责任的部分，再邀请真人加入。";
-    $("img", personCard).src = person.image;
-    $("img", personCard).alt = person.name;
-    $("b", personCard).innerHTML = `${person.name} <i>✓</i>`;
-    $("small", personCard).textContent = person.shortRole;
-    $("em", personCard).textContent = person.fit;
-    $("#handoff-reason").textContent = `${person.reason} · 你确认后才会发起服务`;
-    personCard.dataset.providerId = person.id;
+    $("#handoff-reason").textContent = `${taskMatch.reason} · 你确认后才会发起服务`;
+    $("#handoff-candidates").innerHTML = candidates.map((person) => `<button class="inline-person" data-go="provider" data-provider-id="${person.id}"><img src="${person.image}" alt="${person.name}" /><span><b>${person.name} <i>✓</i></b><small>${person.shortRole}</small></span><em>${person.fit}</em><svg><use href="#i-chevron"></use></svg></button>`).join("");
     searchInput.value = "";
     searchInput.style.height = "";
     homeWelcome.hidden = true;
