@@ -13,6 +13,8 @@
     providerReturn: "discover",
     serviceIndex: 0,
     selectedPayment: "Visa •••• 4242",
+    meMode: "owner",
+    agentContext: "provider",
     plazaFilters: new Set(),
     plazaTopic: "",
   };
@@ -479,9 +481,56 @@
     });
   });
 
+  const meModeToggle = $("#me-mode-toggle");
+
+  function setMeMode(mode) {
+    state.meMode = mode === "preview" ? "preview" : "owner";
+    $$('[data-me-mode]').forEach((panel) => { panel.hidden = panel.dataset.meMode !== state.meMode; });
+    const isPreview = state.meMode === "preview";
+    $("#me-page-title").textContent = isPreview ? "访客预览" : "我的主页";
+    $("span", meModeToggle).textContent = isPreview ? "编辑" : "预览";
+    $("use", meModeToggle).setAttribute("href", isPreview ? "#i-edit" : "#i-eye");
+    meModeToggle.setAttribute("aria-label", isPreview ? "切换到个人编辑" : "切换到访客预览");
+    $(".me-scroll").scrollTop = 0;
+  }
+
+  meModeToggle.addEventListener("click", () => setMeMode(state.meMode === "owner" ? "preview" : "owner"));
+  $("#owner-preview-shortcut").addEventListener("click", () => setMeMode("preview"));
+  $$('[data-owner-action]').forEach((button) => {
+    button.addEventListener("click", () => showToast(`${button.dataset.ownerAction}已打开`));
+  });
+  $$('[data-preview-service]').forEach((button) => {
+    button.addEventListener("click", () => showToast(`${$("h3", button).textContent} · 服务预览`));
+  });
+
   const agentSheet = $("#agent-sheet");
 
+  function configureAgent(context) {
+    state.agentContext = context;
+    const questionButtons = $$("#question-chips button");
+    $("#question-chips").hidden = false;
+    if (context === "me") {
+      $("#agent-title").textContent = "Tim 的 AI 分身";
+      $(".agent-sheet .agent-avatar img").src = "assets/avatar-alex.svg";
+      $(".agent-note").textContent = "我了解 Tim 的经历、方法和公开服务。你可以先问我，再决定是否联系本人。";
+      $("#chat-input").placeholder = "问问 Tim 的分身…";
+      $(".ai-disclaimer").textContent = "AI 基于 Tim 确认过的公开资料回答，联系与预约由本人确认";
+      ["Tim 能帮我做什么？", "通常怎么合作？", "最近有空吗？"].forEach((text, index) => { questionButtons[index].textContent = text; });
+      $("#chat-list").innerHTML = '<div class="bubble agent">你好，我是 Tim 的分身。你正在推进什么 AI 产品或人机协作问题？</div>';
+      return;
+    }
+    const provider = providers[state.providerId] || providers.yining;
+    $("#agent-title").textContent = `${provider.name}的 AI 分身`;
+    $(".agent-sheet .agent-avatar img").src = provider.image;
+    $(".agent-note").textContent = `我了解${provider.name}的经历、方法和服务。预约前有什么想问的，先问我吧。`;
+    $("#chat-input").placeholder = `问问${provider.name}的分身…`;
+    $(".ai-disclaimer").textContent = `AI 基于${provider.name}确认过的资料回答，预约由本人确认`;
+    ["这项服务适合我吗？", "最近什么时间有空？", "聊完会得到什么？"].forEach((text, index) => { questionButtons[index].textContent = text; });
+    $("#chat-list").innerHTML = `<div class="bubble agent">你好呀 👋 你现在遇到的${provider.name === "林一宁" ? "产品或职业" : "具体"}问题是什么？</div>`;
+  }
+
   function openAgentSheet() {
+    configureAgent("provider");
     agentSheet.hidden = false;
     setTimeout(() => $("#chat-input").focus(), 280);
   }
@@ -492,6 +541,11 @@
 
   $("#open-agent").addEventListener("click", openAgentSheet);
   $("#cta-agent").addEventListener("click", openAgentSheet);
+  $("#open-my-agent").addEventListener("click", () => {
+    configureAgent("me");
+    agentSheet.hidden = false;
+    setTimeout(() => $("#chat-input").focus(), 280);
+  });
   $$('[data-close-sheet]').forEach((button) => button.addEventListener("click", closeAgentSheet));
 
   const chatList = $("#chat-list");
@@ -504,6 +558,15 @@
   ];
 
   function answerFor(question) {
+    if (state.agentContext === "me") {
+      const myAnswers = [
+        [/帮|服务|做什么|擅长/, "Tim 主要帮助团队梳理 AI 产品方向、人和 Agent 的协作方式，以及从想法到可验证服务的产品闭环。"],
+        [/合作|方式|流程/, "通常先用 20 分钟确认目标，再选择 60 分钟方向诊断或 7 天服务设计项目。Agent 会先整理背景，把真人时间留给关键判断。"],
+        [/时间|有空|预约/, "Tim 本周五下午和下周二上午可以安排线上沟通。你也可以先告诉我目标，我帮你判断更适合哪种服务。"],
+        [/价格|费用|多少钱/, "AI 产品方向诊断是 ¥899；人机协作服务设计从 ¥3,800 起。付款由平台托管，确认交付后才会结算。"],
+      ];
+      return myAnswers.find(([pattern]) => pattern.test(question))?.[1] || "你可以告诉我现在的产品、团队阶段和最想解决的问题，我会先基于 Tim 确认过的经验帮你判断下一步。";
+    }
     return answers.find(([pattern]) => pattern.test(question))?.[1] || "一宁最擅长产品定位、增长瓶颈、团队优先级和职业选择。你可以多说一点背景，以及最想在对话后做出的决定。";
   }
 
