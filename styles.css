@@ -845,16 +845,24 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .order-summary footer { color: var(--muted); font-size: 8px; }
 .order-summary footer b { color: var(--green); }
 .payment-methods { margin-top: 21px; }
-.payment-methods h3 { margin: 0 0 9px; font-size: 13px; }
-.payment-methods button { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 7px; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.payment-methods button.selected { border-color: var(--green); background: #f3f8f1; }
-.payment-methods button > span { display: flex; align-items: center; gap: 9px; }
-.payment-methods button i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: #fff; font-size: 12px; font-style: normal; }
-.alipay { background: #1677ff; }
-.wechat { background: #19ad65; }
-.payment-methods button b { font-size: 10px; }
-.payment-methods button em { width: 15px; height: 15px; border: 1px solid #bbc0bc; border-radius: 50%; }
-.payment-methods button.selected em { border: 4px solid var(--green); }
+.payment-methods-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+.payment-methods-title h3 { margin: 0; font-size: 13px; }
+.payment-methods-title > button { padding: 5px 7px; border-radius: 7px; color: var(--green); background: #e9f2e6; font-size: 7px; font-weight: 700; }
+.payment-methods > button[data-card-label] { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 7px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.payment-methods > button[data-card-label].selected { border-color: var(--green); background: #f3f8f1; }
+.payment-methods > button[data-card-label] > span { display: flex; align-items: center; gap: 9px; }
+.payment-methods > button[data-card-label] > span > span { display: flex; align-items: flex-start; flex-direction: column; }
+.payment-methods > button[data-card-label] b { font-size: 10px; }
+.payment-methods > button[data-card-label] small { margin-top: 2px; color: var(--muted); font-size: 7px; }
+.payment-methods > button[data-card-label] em { width: 15px; height: 15px; border: 1px solid #bbc0bc; border-radius: 50%; }
+.payment-methods > button[data-card-label].selected em { border: 4px solid var(--green); }
+.visa-mark { display: grid; place-items: center; width: 38px; height: 28px; border-radius: 7px; color: #fff; background: #172a73; font-size: 8px; font-weight: 850; font-style: italic; letter-spacing: -.04em; }
+.mastercard-mark { position: relative; display: block; width: 38px; height: 28px; border-radius: 7px; background: #f0eee7; }
+.mastercard-mark u { position: absolute; top: 7px; width: 15px; height: 15px; border-radius: 50%; text-decoration: none; }
+.mastercard-mark u:first-child { left: 7px; background: #e64d2f; }
+.mastercard-mark u:last-child { right: 7px; background: rgba(245,166,35,.9); }
+.payment-methods > p { display: flex; align-items: center; gap: 4px; margin: 9px 2px 0; color: var(--muted); font-size: 6px; line-height: 1.45; }
+.payment-methods > p svg { flex: 0 0 auto; width: 9px; height: 9px; color: var(--green); }
 .protection-list { margin-top: 18px; padding: 12px; border-radius: 13px; background: #ecefe9; }
 .protection-list p { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; }
 .protection-list p:last-child { margin-bottom: 0; }
@@ -871,6 +879,11 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .success-icon svg { width: 34px; height: 34px; stroke-width: 2.4; }
 .success-page > h2 { margin: 21px 0 2px; font-size: 25px; }
 .success-page > p { margin: 0; color: var(--muted); font-size: 10px; }
+.success-payment { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 20px; padding: 12px; border: 1px solid #cbdcab; border-radius: 11px; background: #f3f8ea; }
+.success-payment > span { display: flex; align-items: center; gap: 6px; }
+.success-payment svg { width: 15px; height: 15px; color: var(--green); }
+.success-payment b { font-size: 9px; }
+.success-payment strong { color: var(--green); font-size: 9px; }
 .success-order { display: flex; justify-content: space-between; width: 100%; margin-top: 21px; padding: 10px 12px; border-radius: 10px; color: var(--muted); background: #ecece6; font-size: 8px; }
 .success-order b { color: var(--ink); }
 .next-card { width: 100%; margin-top: 15px; padding: 16px; border: 1px solid #cbdcab; border-radius: 15px; background: #edf7db; text-align: left; }
@@ -879,6 +892,97 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .next-card p { margin: 0; color: var(--muted); font-size: 9px; }
 .next-card button { width: 100%; margin-top: 13px; padding: 11px; border-radius: 10px; color: #fff; background: var(--green); font-size: 10px; font-weight: 700; }
 .ghost-wide { width: 100%; margin-top: 9px; padding: 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 10px; font-weight: 650; }
+
+/* User wallet: saved cards, escrow state, and transaction history. */
+.wallet-flow { z-index: 116; }
+.wallet-page { position: absolute; top: 64px; right: 0; bottom: 0; left: 0; overflow-y: auto; padding: 18px 20px 36px; scrollbar-width: none; }
+.wallet-overview { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 14px; min-height: 145px; padding: 20px; overflow: hidden; border-radius: 20px; color: #fff; background: linear-gradient(145deg, #14221d, #2b5c4b); box-shadow: 0 12px 28px rgba(23,33,29,.16); }
+.wallet-overview::after { position: absolute; right: -37px; bottom: -67px; width: 170px; height: 170px; border: 1px solid rgba(201,244,90,.25); border-radius: 50%; content: ""; }
+.wallet-overview > div, .wallet-overview > span { position: relative; z-index: 1; display: flex; flex-direction: column; }
+.wallet-overview > span { align-items: flex-end; }
+.wallet-overview small { color: rgba(255,255,255,.55); font-size: 7px; }
+.wallet-overview strong { margin-top: 4px; font-size: 29px; letter-spacing: -.04em; }
+.wallet-overview > span b { margin-top: 4px; color: var(--lime); font-size: 16px; }
+.wallet-overview > i { position: relative; z-index: 1; display: flex; align-self: end; align-items: center; grid-column: 1 / -1; gap: 4px; width: max-content; padding: 5px 7px; border-radius: 99px; color: rgba(255,255,255,.72); background: rgba(255,255,255,.08); font-size: 7px; font-style: normal; }
+.wallet-overview > i svg { width: 10px; height: 10px; color: var(--lime); }
+.wallet-section { margin-top: 28px; }
+.wallet-section > header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 11px; }
+.wallet-section > header > div { display: flex; flex-direction: column; }
+.wallet-section > header span { color: var(--muted); font-size: 6px; font-weight: 750; letter-spacing: .09em; }
+.wallet-section > header h2 { margin: 2px 0 0; font-size: 18px; letter-spacing: -.04em; }
+.wallet-section > header > button { padding: 6px 8px; border-radius: 8px; color: var(--green); background: #e9f2e6; font-size: 7px; font-weight: 700; }
+.saved-card-stack { display: flex; gap: 10px; overflow-x: auto; margin-right: -20px; padding-right: 20px; padding-bottom: 4px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.saved-card { position: relative; display: flex; flex: 0 0 278px; flex-direction: column; min-height: 164px; padding: 17px; overflow: hidden; border-radius: 19px; scroll-snap-align: start; }
+.saved-card::after { position: absolute; right: -34px; bottom: -65px; width: 160px; height: 160px; border: 1px solid currentColor; border-radius: 50%; opacity: .12; content: ""; }
+.saved-card > header { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; }
+.saved-card > header > span:not(.mastercard-symbol) { display: flex; flex-direction: column; }
+.saved-card > header > span > b { font-size: 12px; font-style: italic; font-weight: 850; }
+.saved-card > header > span > small { margin-top: 2px; opacity: .58; font-size: 6px; }
+.saved-card > header > button { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; color: inherit; background: rgba(255,255,255,.12); }
+.saved-card > header svg { width: 13px; }
+.saved-card > strong { position: relative; z-index: 1; margin-top: 29px; font-size: 19px; letter-spacing: .12em; }
+.saved-card > footer { position: relative; z-index: 1; display: flex; justify-content: space-between; margin-top: auto; }
+.saved-card > footer > span { display: flex; flex-direction: column; }
+.saved-card > footer > span:last-child { align-items: flex-end; }
+.saved-card > footer small { opacity: .5; font-size: 5px; letter-spacing: .06em; }
+.saved-card > footer b { margin-top: 2px; font-size: 8px; }
+.saved-card-primary { color: #fff; background: linear-gradient(145deg, #172a73, #32458f); box-shadow: 0 9px 22px rgba(23,42,115,.18); }
+.saved-card-secondary { color: var(--ink); background: linear-gradient(145deg, #e8e1d4, #c9c2b5); }
+.saved-card-added { color: #fff; background: linear-gradient(145deg, #325f4f, #183329); }
+.mastercard-symbol { position: relative; display: block; width: 40px; height: 23px; }
+.mastercard-symbol i { position: absolute; width: 22px; height: 22px; border-radius: 50%; }
+.mastercard-symbol i:first-child { left: 0; background: #dd4930; }
+.mastercard-symbol i:last-child { right: 0; background: rgba(244,164,31,.86); }
+.transaction-section { margin-top: 25px; }
+.transaction-list { overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+.transaction-list > button { display: grid; grid-template-columns: 37px minmax(0,1fr) auto; align-items: center; gap: 9px; width: 100%; min-height: 64px; padding: 9px 11px; border-bottom: 1px solid var(--line); background: transparent; text-align: left; }
+.transaction-list > button:last-child { border-bottom: 0; }
+.transaction-icon { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 11px; }
+.transaction-icon svg { width: 15px; height: 15px; }
+.transaction-icon.escrow { color: #6c531b; background: #fff0c4; }
+.transaction-icon.paid { color: var(--green); background: #e5f1e6; }
+.transaction-icon.refund { color: #315779; background: #e1edf5; }
+.transaction-list > button > span:nth-child(2), .transaction-list > button > span:last-child { display: flex; min-width: 0; flex-direction: column; }
+.transaction-list > button > span:last-child { align-items: flex-end; }
+.transaction-list b { overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.transaction-list small { margin-top: 3px; color: var(--muted); font-size: 6px; white-space: nowrap; }
+.transaction-list .status-escrow { color: #8b681d; }
+.wallet-security { display: flex; align-items: flex-start; gap: 8px; margin: 17px 2px 0; color: var(--muted); }
+.wallet-security > svg { flex: 0 0 auto; width: 17px; height: 17px; color: var(--green); }
+.wallet-security > span { display: flex; flex-direction: column; }
+.wallet-security b { color: var(--ink-2); font-size: 8px; }
+.wallet-security small { margin-top: 2px; font-size: 7px; line-height: 1.5; }
+
+/* Add-card sheet shared by wallet and checkout. */
+.card-sheet { max-height: 90%; overflow-y: auto; padding: 0 18px 24px; }
+.card-sheet > header { display: flex; align-items: center; justify-content: space-between; padding: 9px 0 13px; border-bottom: 1px solid var(--line); }
+.card-sheet > header > div { display: flex; flex-direction: column; }
+.card-sheet > header span { color: var(--muted); font-size: 7px; }
+.card-sheet > header h2 { margin: 1px 0 0; font-size: 20px; letter-spacing: -.04em; }
+.card-sheet-preview { display: flex; width: 245px; min-height: 137px; margin: 15px auto; padding: 15px; flex-direction: column; border-radius: 17px; color: #fff; background: linear-gradient(145deg, #172a73, #32458f); box-shadow: 0 10px 24px rgba(23,42,115,.2); }
+.card-sheet-preview > span { display: flex; align-items: center; justify-content: space-between; }
+.card-sheet-preview > span b { font-size: 11px; font-style: italic; }
+.card-sheet-preview > span small { color: rgba(255,255,255,.5); font-size: 6px; }
+.card-sheet-preview > strong { margin-top: 25px; font-size: 13px; letter-spacing: .08em; }
+.card-sheet-preview footer { display: flex; justify-content: space-between; margin-top: auto; }
+.card-sheet-preview footer span { display: flex; flex-direction: column; }
+.card-sheet-preview footer span:last-child { align-items: flex-end; }
+.card-sheet-preview footer small { color: rgba(255,255,255,.45); font-size: 5px; }
+.card-sheet-preview footer b { margin-top: 2px; font-size: 7px; }
+#add-card-form { display: grid; gap: 10px; }
+#add-card-form > label, #add-card-form > div > label { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+#add-card-form > label > span, #add-card-form > div > label > span { font-size: 8px; font-weight: 700; }
+#add-card-form > label > input:not([type="checkbox"]), #add-card-form > div input { min-width: 0; height: 42px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: var(--surface); font-size: 10px; }
+#add-card-form input:focus { border-color: var(--green); }
+#add-card-form > div { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+#add-card-form .card-default-toggle { display: flex; align-items: center; flex-direction: row; justify-content: space-between; padding: 9px 11px; border-radius: 10px; background: #efefe9; }
+.card-default-toggle > span { display: flex; flex-direction: column; }
+.card-default-toggle b { font-size: 8px; }
+.card-default-toggle small { margin-top: 2px; color: var(--muted); font-size: 6px; }
+.card-default-toggle input { width: 16px; height: 16px; accent-color: var(--green); }
+#add-card-form > p { display: flex; align-items: flex-start; gap: 5px; margin: 0; color: var(--muted); font-size: 6px; line-height: 1.45; }
+#add-card-form > p svg { flex: 0 0 auto; width: 10px; height: 10px; color: var(--green); }
+#add-card-form > button { min-height: 45px; margin-top: 1px; }
 
 .studio-flow { z-index: 115; }
 .save-draft { width: auto !important; padding: 0 5px !important; color: var(--green); background: transparent !important; font-size: 9px; font-weight: 700; }

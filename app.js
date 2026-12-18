@@ -12,6 +12,7 @@
     providerId: "yining",
     providerReturn: "discover",
     serviceIndex: 0,
+    selectedPayment: "Visa •••• 4242",
     plazaFilters: new Set(),
     plazaTopic: "",
   };
@@ -542,6 +543,81 @@
     button.addEventListener("click", () => sendQuestion(button.textContent));
   });
 
+  const walletFlow = $("#wallet-flow");
+  const cardSheet = $("#card-sheet");
+  const paymentMethods = $(".payment-methods");
+
+  function openWallet() {
+    walletFlow.hidden = false;
+    $(".wallet-page").scrollTop = 0;
+  }
+
+  function closeWallet() {
+    walletFlow.hidden = true;
+  }
+
+  $("#open-wallet").addEventListener("click", openWallet);
+  $("#close-wallet").addEventListener("click", closeWallet);
+
+  function selectPaymentCard(button) {
+    $$('[data-card-label]', paymentMethods).forEach((item) => item.classList.toggle("selected", item === button));
+    state.selectedPayment = button.dataset.cardLabel;
+  }
+
+  paymentMethods.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-card-label]");
+    if (button && !button.hidden) selectPaymentCard(button);
+  });
+
+  $$('[data-add-card]').forEach((button) => {
+    button.addEventListener("click", () => {
+      cardSheet.dataset.origin = button.closest("#booking-flow") ? "payment" : "wallet";
+      cardSheet.hidden = false;
+      setTimeout(() => $("#card-number").focus(), 80);
+    });
+  });
+
+  $$('[data-close-card-sheet]').forEach((button) => {
+    button.addEventListener("click", () => { cardSheet.hidden = true; });
+  });
+
+  $("#card-number").addEventListener("input", (event) => {
+    const digits = event.target.value.replace(/\D/g, "").slice(0, 19);
+    event.target.value = digits.replace(/(.{4})/g, "$1 ").trim();
+    $("#card-preview-number").textContent = digits ? digits.padEnd(16, "•").replace(/(.{4})/g, "$1 ").trim() : "•••• •••• •••• ••••";
+  });
+
+  $("#card-expiry").addEventListener("input", (event) => {
+    const digits = event.target.value.replace(/\D/g, "").slice(0, 4);
+    event.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+    $("#card-preview-expiry").textContent = event.target.value || "MM/YY";
+  });
+
+  $("#card-name").addEventListener("input", (event) => {
+    $("#card-preview-name").textContent = event.target.value.trim().toUpperCase() || "YOUR NAME";
+  });
+
+  $("#add-card-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const digits = $("#card-number").value.replace(/\D/g, "");
+    const lastFour = digits.slice(-4);
+    const expiry = $("#card-expiry").value;
+    const holder = $("#card-name").value.trim().toUpperCase();
+    const cardLabel = `Visa •••• ${lastFour}`;
+    const paymentCard = $("#payment-new-card");
+    paymentCard.hidden = false;
+    paymentCard.dataset.cardLabel = cardLabel;
+    $("#payment-new-card-label").textContent = cardLabel;
+    $("#payment-new-card-expiry").textContent = `有效期 ${expiry}`;
+    $("#wallet-new-card").hidden = false;
+    $("#wallet-new-card-number").textContent = `•••• ${lastFour}`;
+    $("#wallet-new-card-name").textContent = holder;
+    $("#wallet-new-card-expiry").textContent = expiry;
+    selectPaymentCard(paymentCard);
+    cardSheet.hidden = true;
+    showToast("信用卡已安全添加");
+  });
+
   const bookingFlow = $("#booking-flow");
 
   function setBookingStep(step) {
@@ -591,12 +667,6 @@
     setBookingStep(2);
   });
 
-  $$(".payment-methods button").forEach((button) => {
-    button.addEventListener("click", () => {
-      $$(".payment-methods button").forEach((item) => item.classList.toggle("selected", item === button));
-    });
-  });
-
   function endTime(time) {
     const [hour, minute] = time.split(":").map(Number);
     return `${String((hour + 1) % 24).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
@@ -608,7 +678,15 @@
     button.disabled = true;
     button.textContent = "正在安全处理…";
     setTimeout(() => {
+      const amount = $(".payment-bottom > span > b").textContent;
+      const serviceName = $(".booking-service-mini span > b").textContent;
       $("#success-time").textContent = `${state.date} · ${state.time}–${endTime(state.time)}`;
+      $("#success-payment-method").textContent = state.selectedPayment;
+      $("#success-payment-amount").textContent = `${amount} 已托管`;
+      $("#wallet-escrow-amount").textContent = amount;
+      $("#wallet-transaction-title").textContent = serviceName;
+      $("#wallet-current-payment-method").textContent = `刚刚 · ${state.selectedPayment}`;
+      $("#wallet-transaction-amount").textContent = `−${amount}`;
       button.innerHTML = original;
       button.disabled = false;
       setBookingStep(3);
@@ -663,9 +741,11 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
-    if (!taskSheet.hidden) taskSheet.hidden = true;
+    if (!cardSheet.hidden) cardSheet.hidden = true;
+    else if (!taskSheet.hidden) taskSheet.hidden = true;
     else if (!agentSheet.hidden) closeAgentSheet();
     else if (!studioFlow.hidden) studioFlow.hidden = true;
     else if (!bookingFlow.hidden) closeBooking();
+    else if (!walletFlow.hidden) closeWallet();
   });
 })();
