@@ -296,7 +296,13 @@
     updateDelegateButtons();
     const candidates = taskMatch.candidates.map((candidate) => ({ ...providers[candidate.id], fit: candidate.fit }));
     $("#instruction-echo").textContent = clean;
-    $("#ai-result-copy").textContent = "我先把目标拆成可执行步骤。研究和整理由 Agent 推进；需要判断、线下行动或承担责任的部分，再邀请真人加入。";
+    $("#ai-result-copy").textContent = /简历/.test(clean)
+      ? "先对照目标岗位，把最相关的两段经历放在前面。每段写清你做了什么、带来了什么结果。把岗位描述和一段去掉个人信息的简历发来，我们可以从这一段开始。"
+      : /看房/.test(clean)
+      ? "建议把同一区域的房源排在一起，每套留 40 分钟，转场预留 20 分钟。现场重点记录采光、关窗后的噪音和实际通勤时间，方便回来逐项比较。"
+      : /产品想法/.test(clean)
+      ? "先选一类最可能使用产品的人，问他们最近一次遇到这个问题时是怎么解决的。再用最简单的原型，验证他们愿不愿意试一次。"
+      : "建议先明确希望拿到的结果、截止时间和预算。下面是可供了解的候选人，你可以先看主页，也可以让分身代问。";
     $("#handoff-reason").textContent = `${taskMatch.reason} · 你确认后才会发起服务`;
     $("#handoff-candidates").innerHTML = candidates.map((person) => `<button class="inline-person" data-go="provider" data-provider-id="${person.id}"><img src="${person.image}" alt="${person.name}" /><span><b>${person.name} <i>✓</i></b><small>${person.shortRole}</small></span><em>${person.fit}</em><svg><use href="#i-chevron"></use></svg></button>`).join("");
     searchInput.value = "";
@@ -417,33 +423,177 @@
   });
 
   const plazaSearchInput = $("#plaza-search-input");
-  const plazaCards = $$(".plaza-provider-card");
   const plazaSearchPanel = $("#plaza-search-panel");
   const plazaBrowseContent = $("#plaza-browse-content");
   const plazaScreen = $('[data-screen="plaza"]');
+  let feed = "offer";
+  const postSheet = $("#post-sheet");
+  const postForm = $("#post-form");
+  const fields = postForm.elements;
+  const topics = $$(".plaza-topic-row button").slice(1);
+  topics.forEach(b => fields.topic.add(new Option(b.textContent, b.textContent)));
+  fields.topic.add(new Option("其他", "其他"));
+  const board = $(".post-board");
+  const offers = [
+    ["yining", "产品创业", "产品 创业 策略 咨询 线上 香港 available online hongkong"],
+    ["may", "职业成长", "职业 简历 求职 面试 英文 科技 线上 available online"],
+    ["zhou", "本地服务", "本地 香港 看房 陪同 拍摄 线下 available hongkong"],
+    ["lan", "创意设计", "创意 品牌 设计 视觉 线上 available online"],
+    ["jia", "产品创业", "财税 创业 公司 注册 香港 线上 available online hongkong"],
+    ["sofia", "创意设计", "创意 摄影 拍摄 品牌 人像 香港 本地 available hongkong"],
+    ["ken", "职业成长", "职业 英语 演讲 表达 面试 线上 available online"],
+    ["nina", "内容品牌", "内容 品牌 社交媒体 文案 策略 线上 online"],
+  ].map(([id, topic, keywords]) => {
+    const person = providers[id];
+    const [title, description, specs, , price] = person.services[0];
+    return {
+      id, topic, kind: "offer", keywords: keywords + " " + person.role,
+      body: title + " · " + description, amount: price.slice(1),
+      mode: specs[0], when: person.location + " · " + specs[1]
+    };
+  });
+  const samples = [
+    ["may","本地服务","想找人周六陪我看两套房，帮忙记录采光、噪音和周边交通。","线下","香港 · 周六",1300],
+    ["zhou","职业成长","下周要参加英文面试，想做一次模拟面试，希望能逐题复盘。","线上","本周五",650],
+    ["lan","产品创业","需要有订阅产品经验的人，帮我梳理第一版定价和试用流程。","线上","本周",900],
+    ["nina","创意设计","想为播客拍一组自然光肖像，包含 5 张精修。","线下","上海",1800],
+    ["ken","内容品牌","想请人一起规划英语口语专栏的首月选题。","线上","时间可商量",""]
+  ].map(([id,topic,body,mode,when,amount]) => ({id,topic,body,mode,when,amount,kind:"need"}));
+  const storageKey = "youren.plaza.posts.v1";
+  let posts = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved)) posts = saved.filter(p => p && typeof p.body === "string" && !p.id);
+  } catch {}
+  function savePosts() {
+    try { localStorage.setItem(storageKey, JSON.stringify(posts)); return true; }
+    catch { return false; }
+  }
+  function renderPosts(matches) {
+    board.replaceChildren();
+    for (const post of [...posts, ...(feed === "offer" ? offers : samples)]) {
+      const {id, topic, body, mode, when, amount, kind} = post;
+      const author = id ? providers[id] : {name:"Tim",image:"assets/avatar-alex.svg"};
+      if (kind !== feed || !matches([author.name, topic, body, mode, when, post.keywords ?? "available", mode !== "线下" ? "online" : "", /香港/.test(when + body) ? "hongkong" : ""].join(" "))) continue;
+      const card = document.createElement("article");
+      card.innerHTML = '<header><img alt=""><b></b><small></small><strong></strong></header><p></p><footer><span></span><button></button></footer>';
+      $("img",card).src = author.image;
+      $("b",card).textContent = author.name;
+      $("small",card).textContent = id ? topic : "我发布的 · " + topic;
+      $("strong",card).textContent = (kind === "need" ? "预算 " : "报价 ") + (amount === "" ? "面议" : "¥" + amount);
+      $("p",card).textContent = body;
+      $("footer span",card).textContent = [mode,when].filter(Boolean).join(" · ");
+      const action = $("button",card);
+      board.append(card);
+      if (id && kind === "offer") {
+        action.textContent = "查看主页";
+        card.dataset.go = "provider";
+        card.dataset.providerId = id;
+        continue;
+      }
+      action.textContent = id ? "我能帮忙" : "下架";
+      action.onclick = () => {
+        if (id) {
+          openPost("offer", "关于「" + body + "」我可以提供：");
+          fields.topic.value = topic;
+          fields.mode.value = mode;
+          fields.when.value = when;
+          return;
+        }
+        if (!confirm("确认下架这条广场发布？")) return;
+        posts = posts.filter(item => item !== post);
+        showToast(savePosts() ? "已下架" : "仅本次会话下架");
+        filterPlaza();
+      };
+    }
+    return board.childElementCount;
+  }
+  function setFeed(kind) {
+    feed = kind;
+    const need = feed === "need";
+    $$("[data-feed]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.feed === feed)));
+    $(".plaza-search-panel-title span").textContent = need ? "搜索服务需求" : "搜索服务与服务者";
+    plazaSearchInput.placeholder = need ? "需求、发布人或地点" : "姓名、能力、服务或地点";
+    plazaSearchInput.setAttribute("aria-label", plazaSearchInput.placeholder);
+    $(".plaza-trust").hidden = need;
+    $("#plaza-empty h3").textContent = need ? "暂无匹配的需求" : "暂无匹配的服务";
+    $("#plaza-empty p").textContent = "试试其他关键词，或在广场发布自己的信息。";
+    $("#plaza-empty-agent").hidden = need;
+    $("#plaza-filter-title").textContent = need ? "筛选需求" : "筛选服务";
+    $("#plaza-filter-open").setAttribute("aria-label", $("#plaza-filter-title").textContent);
+    $('[data-plaza-chip="available"]').hidden = need;
+    closePlazaSearch();
+    $(".plaza-scroll").scrollTop = 0;
+  }
+  $$("[data-feed]").forEach(b => b.onclick = () => setFeed(b.dataset.feed));
+  function refreshPost() {
+    const need = fields.kind.value === "need";
+    $("#post-prompt").textContent = need ? "需要什么帮助？" : "你能提供什么服务？";
+    fields.body.placeholder = need ? "说说目标、时间和期望的结果…" : "介绍你的经验、服务范围和交付内容…";
+    $("#post-cost").textContent = need ? "预算（元）" : "报价（元）";
+  }
+  let postOpener;
+  function openPost(kind, body = "") {
+    postOpener = document.activeElement;
+    postForm.reset();
+    fields.kind.value = kind;
+    fields.body.value = body;
+    const local = /看房|陪同|到场|上门/.test(body);
+    fields.mode.value = local ? "线下" : "均可";
+    const category = local ? "本地" : /简历|面试|求职/.test(body) ? "职业" : /产品|创业/.test(body) ? "产品" : "";
+    fields.topic.value = topics.find(b => state.route === "plaza" ? b.textContent === state.plazaTopic : b.dataset.plazaFilter === category)?.textContent || "其他";
+    fields.body.setCustomValidity("");
+    refreshPost();
+    postSheet.hidden = false;
+    $(".app-content").inert = true;
+    $(".post-panel").scrollTop = 0;
+    $(".sheet-close",postSheet).focus();
+  }
+  function closePost() {
+    postSheet.hidden = true;
+    $(".app-content").inert = false;
+    postOpener?.focus({preventScroll:true});
+  }
+  postForm.onchange = refreshPost;
+  fields.body.oninput = () => fields.body.setCustomValidity("");
+  $("#post-open").onclick = () => openPost(feed);
+  $("#post-task").onclick = () => openPost("need", taskGoal);
+  $$("button.sheet-close, .sheet-scrim",postSheet).forEach(b => b.onclick = closePost);
+  window.addEventListener("hashchange", () => { if (!postSheet.hidden) closePost(); });
+  postForm.onsubmit = event => {
+    event.preventDefault();
+    const post = Object.fromEntries(new FormData(postForm));
+    post.body = post.body.trim();
+    if (!post.body || post.body.length > 800) {
+      fields.body.setCustomValidity("请填写 1 到 800 字的内容");
+      fields.body.reportValidity();
+      return;
+    }
+    posts.unshift(post);
+    const persisted = savePosts();
+    closePost();
+    setFeed(post.kind);
+    location.hash = "plaza";
+    showToast(persisted ? "已发布到本机广场" : "仅本次会话可见");
+  };
 
   function filterPlaza() {
     const query = plazaSearchInput.value.trim().toLowerCase();
     const isFiltered = Boolean(query) || state.plazaFilters.size > 0;
-    let visible = 0;
-    plazaCards.forEach((card) => {
-      const keywords = `${card.dataset.keywords} ${card.textContent}`.toLowerCase();
-      const matchesQuery = !query || keywords.includes(query);
-      const matchesFilters = [...state.plazaFilters].every((filter) => keywords.includes(filter));
-      card.hidden = !(matchesQuery && matchesFilters);
-      if (!card.hidden) visible += 1;
-    });
-    $("#plaza-provider-list").hidden = visible === 0;
+    const matches = text => {
+      const keywords = text.toLowerCase();
+      return keywords.includes(query) && [...state.plazaFilters].every(filter => keywords.includes(filter));
+    };
+    const visible = renderPosts(matches);
     $("#plaza-empty").hidden = visible !== 0;
     $("#plaza-result-label").textContent = isFiltered ? (plazaSearchPanel.hidden ? (state.plazaTopic || "筛选结果") : "搜索结果") : "根据你的偏好推荐";
-    $("#plaza-result-title").textContent = visible ? (isFiltered ? `${visible} 位合适的服务者` : "推荐服务者") : "换一种方式寻找";
+    $("#plaza-result-title").textContent = visible + (feed === "need" ? " 条需求" : " 项服务");
   }
 
   function openPlazaSearch() {
     plazaSearchPanel.hidden = false;
     plazaBrowseContent.hidden = true;
     plazaScreen.classList.add("searching");
-    $("#plaza-page-title").textContent = "搜索";
     setTimeout(() => plazaSearchInput.focus(), 30);
   }
 
@@ -451,7 +601,6 @@
     plazaSearchPanel.hidden = true;
     plazaBrowseContent.hidden = false;
     plazaScreen.classList.remove("searching");
-    $("#plaza-page-title").textContent = "服务广场";
     plazaSearchInput.value = "";
     state.plazaFilters.clear();
     state.plazaTopic = "";
@@ -481,6 +630,7 @@
   });
 
   const plazaFilterSheet = $("#plaza-filter-sheet");
+  setFeed("offer");
 
   function syncPlazaFilters() {
     $$('[data-plaza-chip]').forEach((chip) => {
@@ -878,6 +1028,7 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    if (!postSheet.hidden) return closePost();
     if (!delegate.hidden) return closeDelegate();
     if (!cardSheet.hidden) cardSheet.hidden = true;
     else if (!taskSheet.hidden) taskSheet.hidden = true;
