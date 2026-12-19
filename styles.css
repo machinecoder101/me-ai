@@ -631,13 +631,23 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .provider-page-label { align-self: center; justify-self: center; font-size: 10px; font-weight: 700; }
 
 /* My homepage has two explicit states: private owner tools and public visitor preview. */
-.me-topbar { z-index: 30; grid-template-columns: 46px 1fr auto; }
-.me-topbar .me-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0; padding: 3px; border: 1px solid #dedfd8; border-radius: 99px; background: #eeeeea; }
-.me-header-actions > i { width: 1px; height: 16px; background: #d8d9d2; }
-.me-topbar .me-share-button { width: 29px; height: 29px; border: 0; background: transparent; }
-.me-topbar .me-share-button svg { width: 13px; height: 13px; }
-.me-topbar .me-mode-toggle { display: flex; align-items: center; justify-content: center; gap: 4px; width: auto; min-width: 69px; height: 29px; padding: 0 8px; border: 0; border-radius: 99px; color: #fff; background: var(--ink); font-size: 7px; font-weight: 720; }
-.me-topbar .me-mode-toggle svg { width: 12px; height: 12px; }
+.native-topbar.me-topbar { z-index:30; grid-template-columns:1fr auto 1fr; padding-inline:12px; min-height:58px; }
+.me-topbar .me-header-actions { justify-self:end; align-items:center; gap:6px; }
+.native-topbar.me-topbar button { flex:none; width:44px; height:44px; background:radial-gradient(circle closest-side, var(--surface) 81%, transparent 84%); }
+.native-topbar.me-topbar > b { font-size:15px; }
+.me-topbar .me-header-actions svg { width:18px; height:18px; }
+.me-topbar .me-header-actions .me-mode-toggle { display:flex; align-items:center; justify-content:center; gap:5px; width:72px; color:#204f3c; background:transparent; position:relative; font-size:13px; font-weight:650; }
+.me-topbar .me-mode-toggle::before { content:""; position:absolute; inset:4px 0; z-index:-1; background:#e1eddd; border-radius:22px; }
+.me-topbar .me-mode-toggle { isolation:isolate; }
+.me-topbar .me-header-actions .me-mode-toggle svg { width:16px; height:16px; }
+.me-topbar button:focus { outline:none; }
+.me-topbar button:focus-visible { outline:2px solid var(--green); outline-offset:1px; }
+.me-topbar button:active { transform:scale(.95); }
+@media (max-width:345px) {
+  .me-topbar .me-header-actions .me-mode-toggle { width:44px; }
+  .me-topbar .me-mode-toggle span { display:none; }
+  .me-topbar .me-mode-toggle::before { inset:4px; }
+}
 .me-owner-mode, .me-preview-mode { animation: fade-in 180ms ease both; }
 
 .owner-overview { display: grid; grid-template-columns: 59px minmax(0,1fr); align-items: center; gap: 11px; padding-top: 18px; padding-bottom: 17px; }
