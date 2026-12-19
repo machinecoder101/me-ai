@@ -581,11 +581,12 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .provider-page-label { align-self: center; justify-self: center; font-size: 10px; font-weight: 700; }
 
 /* My homepage has two explicit states: private owner tools and public visitor preview. */
-.me-topbar { z-index: 30; grid-template-columns: 48px 1fr 112px; }
-.me-topbar > div { gap: 6px; }
-.me-topbar .me-share-button { width: 32px; height: 32px; border: 1px solid #d9dbd3; background: var(--surface); box-shadow: 0 3px 9px rgba(23,33,29,.04); }
+.me-topbar { z-index: 30; grid-template-columns: 46px 1fr auto; }
+.me-topbar .me-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0; padding: 3px; border: 1px solid #dedfd8; border-radius: 99px; background: #eeeeea; }
+.me-header-actions > i { width: 1px; height: 16px; background: #d8d9d2; }
+.me-topbar .me-share-button { width: 29px; height: 29px; border: 0; background: transparent; }
 .me-topbar .me-share-button svg { width: 13px; height: 13px; }
-.me-topbar .me-mode-toggle { display: flex; align-items: center; justify-content: center; gap: 4px; width: auto; min-width: 57px; height: 32px; padding: 0 9px; border: 1px solid #d9dbd3; border-radius: 99px; color: var(--green); background: var(--surface); box-shadow: 0 3px 9px rgba(23,33,29,.04); font-size: 8px; font-weight: 750; }
+.me-topbar .me-mode-toggle { display: flex; align-items: center; justify-content: center; gap: 4px; width: auto; min-width: 69px; height: 29px; padding: 0 8px; border: 0; border-radius: 99px; color: #fff; background: var(--ink); font-size: 7px; font-weight: 720; }
 .me-topbar .me-mode-toggle svg { width: 12px; height: 12px; }
 .me-owner-mode, .me-preview-mode { animation: fade-in 180ms ease both; }
 
@@ -644,19 +645,25 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .owner-edit-grid b { font-size: 9px; }
 .owner-edit-grid small { overflow: hidden; color: var(--muted); font-size: 6px; text-overflow: ellipsis; white-space: nowrap; }
 
-.owner-wallet { margin: 2px 20px 0; padding: 17px; border-radius: 19px; color: #fff; background: var(--ink); }
-.owner-wallet > div { display: flex; align-items: center; justify-content: space-between; }
-.owner-wallet > div > span { display: flex; align-items: center; gap: 5px; color: var(--lime); font-size: 8px; font-weight: 750; }
-.owner-wallet > div svg { width: 13px; height: 13px; }
-.owner-wallet > div em { color: rgba(255,255,255,.45); font-size: 6px; font-style: normal; }
-.owner-wallet > h2 { margin: 17px 0 0; font-size: 30px; letter-spacing: -.04em; }
-.owner-wallet > p { margin: 1px 0 15px; color: rgba(255,255,255,.45); font-size: 7px; }
-.owner-wallet > footer { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 10px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.12); }
-.owner-wallet > footer > span { display: flex; flex-direction: column; }
-.owner-wallet > footer b { font-size: 10px; }
-.owner-wallet > footer small { margin-top: 2px; color: rgba(255,255,255,.42); font-size: 5px; }
-.owner-wallet > footer > button { display: flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 9px; border-radius: 9px; color: var(--ink); background: var(--lime); font-size: 7px; font-weight: 750; }
-.owner-wallet > footer > button svg { width: 11px; }
+.owner-wallet { position: relative; margin: 2px 20px 0; overflow: hidden; padding: 15px; border: 1px solid #d5dfc8; border-radius: 19px; color: var(--ink); background: linear-gradient(145deg, #f8faef 0%, #edf4e6 100%); box-shadow: 0 8px 24px rgba(44,69,51,.055); }
+.owner-wallet::after { position: absolute; top: -58px; right: -42px; width: 128px; height: 128px; border-radius: 50%; background: rgba(200,245,95,.2); content: ""; }
+.owner-wallet > header { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
+.owner-wallet-title { display: flex; align-items: center; gap: 8px; }
+.owner-wallet-title > i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 11px; color: var(--ink); background: var(--lime); font-style: normal; }
+.owner-wallet-title svg { width: 15px; height: 15px; }
+.owner-wallet-title > span { display: flex; flex-direction: column; }
+.owner-wallet-title b { font-size: 10px; }
+.owner-wallet-title small { margin-top: 1px; color: var(--muted); font-size: 6px; }
+.owner-wallet > header > button { display: flex; align-items: center; gap: 2px; min-height: 29px; padding: 0 7px 0 9px; border: 1px solid rgba(23,33,29,.1); border-radius: 99px; color: var(--ink-2); background: rgba(255,255,255,.62); font-size: 7px; font-weight: 700; }
+.owner-wallet > header > button svg { width: 11px; height: 11px; }
+.owner-wallet-balance { position: relative; z-index: 1; display: flex; flex-direction: column; margin: 18px 0 15px; }
+.owner-wallet-balance small { color: var(--muted); font-size: 6px; }
+.owner-wallet-balance strong { margin-top: 1px; font-size: 31px; letter-spacing: -.055em; }
+.owner-wallet-meta { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2,1fr); overflow: hidden; border: 1px solid rgba(23,33,29,.08); border-radius: 13px; background: rgba(255,255,255,.54); }
+.owner-wallet-meta > span { display: flex; flex-direction: column; padding: 10px 11px; }
+.owner-wallet-meta > span + span { border-left: 1px solid rgba(23,33,29,.08); }
+.owner-wallet-meta small { color: var(--muted); font-size: 6px; }
+.owner-wallet-meta b { margin-top: 3px; font-size: 11px; }
 .owner-private-note { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 17px 20px 30px; color: var(--muted); font-size: 6px; }
 .owner-private-note svg { width: 10px; height: 10px; }
 

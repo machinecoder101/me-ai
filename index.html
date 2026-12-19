@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>有人｜先交给 Agent，真人按需加入</title>
-    <link rel="stylesheet" href="styles.css?v=20261218-multi-candidates" />
+    <link rel="stylesheet" href="styles.css?v=20261218-profile-wallet-v2" />
   </head>
   <body>
     <svg class="svg-sprite" aria-hidden="true">
@@ -116,12 +116,12 @@
 
         <section class="app-screen me-screen" data-screen="me" hidden>
           <div class="screen-scroll me-scroll">
-            <header class="native-topbar app-padding me-topbar"><button data-go="discover" aria-label="返回最初首页"><svg><use href="#i-back"></use></svg></button><b id="me-page-title">我的主页</b><div><button class="me-share-button" id="share-my-home" aria-label="分享个人主页"><svg><use href="#i-share"></use></svg></button><button class="me-mode-toggle" id="me-mode-toggle" aria-label="切换到访客预览"><svg><use href="#i-eye"></use></svg><span>预览</span></button></div></header>
+            <header class="native-topbar app-padding me-topbar"><button data-go="discover" aria-label="返回最初首页"><svg><use href="#i-back"></use></svg></button><b id="me-page-title">我的主页</b><div class="me-header-actions"><button class="me-share-button" id="share-my-home" aria-label="分享个人主页"><svg><use href="#i-share"></use></svg></button><i aria-hidden="true"></i><button class="me-mode-toggle" id="me-mode-toggle" aria-label="切换到访客预览"><svg><use href="#i-eye"></use></svg><span>访客视图</span></button></div></header>
 
             <div class="me-owner-mode" data-me-mode="owner">
               <section class="owner-overview app-padding"><div class="owner-avatar"><img src="assets/avatar-alex.svg" alt="Tim" /><i></i></div><div><span>个人编辑模式</span><h1>Tim 的主页</h1><p>公开主页完成度 82%</p></div><div class="owner-progress"><i></i></div></section>
 
-              <section class="owner-wallet app-padding"><div><span><svg><use href="#i-wallet"></use></svg> 钱包</span><em>安全托管</em></div><h2>¥8,640</h2><p>可提现收入</p><footer><span><b>¥2,999</b><small>服务款托管中</small></span><span><b>2 张</b><small>支付卡</small></span><button id="open-wallet">进入钱包 <svg><use href="#i-arrow"></use></svg></button></footer></section>
+              <section class="owner-wallet app-padding"><header><span class="owner-wallet-title"><i><svg><use href="#i-wallet"></use></svg></i><span><b>钱包</b><small>收入与付款安全托管</small></span></span><button id="open-wallet" aria-label="管理钱包"><span>管理</span><svg><use href="#i-chevron"></use></svg></button></header><div class="owner-wallet-balance"><small>可提现收入</small><strong>¥8,640</strong></div><div class="owner-wallet-meta"><span><small>服务款托管中</small><b>¥2,999</b></span><span><small>支付方式</small><b>2 张卡</b></span></div></section>
 
               <section class="owner-activity app-padding"><div class="owner-section-title"><div><span>ACTIVITY</span><h2>主页互动</h2></div><button data-owner-action="互动中心">查看全部</button></div><div class="owner-activity-card"><button class="activity-visitor" data-owner-action="访客洞察"><span class="activity-visitor-icon"><svg><use href="#i-eye"></use></svg></span><span class="activity-visitor-copy"><b><strong>48</strong> 位本周访客 <em>+26%</em></b><small>3 位反复看过你的服务</small></span><span class="activity-visitor-avatars"><i><img src="assets/avatar-mei.svg" alt="May 陈" /></i><i><img src="assets/avatar-zhou.svg" alt="周野" /></i><i class="blurred"><img src="assets/avatar-ken.svg" alt="隐藏访客" /></i></span><span class="activity-premium">高级</span><svg><use href="#i-chevron"></use></svg></button><div class="activity-message-head"><span>最新消息</span><button data-owner-action="消息中心">3 条未读</button></div><div class="activity-message-list"><button data-owner-action="May 的留言"><img src="assets/avatar-mei.svg" alt="May 陈" /><span><b>May 陈 <i></i></b><small>想了解你的 AI 产品诊断服务，周五方便吗？</small></span><em>10:24</em></button><button data-owner-action="Nina 的回复"><img src="assets/avatar-nina.svg" alt="Nina 吴" /><span><b>Nina 吴 <i></i></b><small>回复了你：方案看过了，我再补充一点背景。</small></span><em>昨天</em></button></div></div></section>
 
@@ -192,6 +192,6 @@
       </section>
       <div class="app-toast" id="toast" role="status"><span>✓</span><b>已保存</b></div>
     </div>
-    <script src="app.js?v=20261218-multi-candidates"></script>
+    <script src="app.js?v=20261218-profile-wallet-v2"></script>
   </body>
 </html>

@@ -472,7 +472,7 @@
     $$('[data-me-mode]').forEach((panel) => { panel.hidden = panel.dataset.meMode !== state.meMode; });
     const isPreview = state.meMode === "preview";
     $("#me-page-title").textContent = isPreview ? "访客预览" : "我的主页";
-    $("span", meModeToggle).textContent = isPreview ? "编辑" : "预览";
+    $("span", meModeToggle).textContent = isPreview ? "编辑主页" : "访客视图";
     $("use", meModeToggle).setAttribute("href", isPreview ? "#i-edit" : "#i-eye");
     meModeToggle.setAttribute("aria-label", isPreview ? "切换到个人编辑" : "切换到访客预览");
     $(".me-scroll").scrollTop = 0;
