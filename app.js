@@ -291,6 +291,9 @@
       return;
     }
     const taskMatch = peopleForTask.find((item) => item.match.test(clean));
+    taskPeople = taskMatch.candidates.map(item => item.id);
+    taskGoal = clean;
+    updateDelegateButtons();
     const candidates = taskMatch.candidates.map((candidate) => ({ ...providers[candidate.id], fit: candidate.fit }));
     $("#instruction-echo").textContent = clean;
     $("#ai-result-copy").textContent = "我先把目标拆成可执行步骤。研究和整理由 Agent 推进；需要判断、线下行动或承担责任的部分，再邀请真人加入。";
@@ -302,6 +305,92 @@
     searchResult.hidden = false;
     $("#discover-scroll").scrollTop = 0;
   }
+
+  let taskPeople = [], taskGoal = "", activeKey, opener;
+  const reports = new Map();
+  const delegate = $("#delegate"), form = $("#delegate-form"), report = $("#delegate-report");
+  const goal = $("textarea", form), budget = $("input", form);
+  const taskKey = () => JSON.stringify([taskGoal, ...taskPeople]);
+  function updateDelegateButtons() {
+    $("#delegate-all span").textContent = reports.has(taskKey()) ? "查看分身对比结果" : "让我的分身去问 3 位候选人";
+    $("#delegate-one span").textContent = reports.has(state.providerId) ? "查看分身沟通结果" : "让我的分身去问";
+  }
+  function closeDelegate() {
+    delegate.hidden = true;
+    $(".app-content").inert = false;
+    opener?.focus({preventScroll:true});
+  }
+  function showReport(data) {
+    form.hidden = true;
+    report.hidden = false;
+    $("#delegate-title").textContent = "等你决定";
+    report.replaceChildren();
+    const summary = document.createElement("p");
+    const within = data.rows.filter(row => row.price <= data.limit);
+    summary.textContent = (data.limit === Infinity ? "已整理 " + data.rows.length + " 份服务说明。" : "预算 ¥" + data.limit + " 内有 " + within.length + " 项。") + "档期和具体需求仍需本人确认，尚未预约。";
+    report.append(summary);
+    for (const {person, service, price} of data.rows) {
+      const card = document.createElement("article");
+      card.innerHTML = `<button data-go="provider" data-provider-id="${person.id}"><img src="${person.image}" alt=""><b>${person.name}</b><strong>${service[4]}${price > data.limit ? " · 超预算" : ""}</strong><svg><use href="#i-chevron"/></svg></button>
+        <b>${service[0]}</b> · ${service[2].join(" / ")}
+        <details><summary>查看分身对话</summary><p></p><p><b>${person.name}的分身</b>　${service[1]} 费用为 ${service[4]}。不包含${person.notFit}。</p><p><b>我的分身</b>　能确认时间和具体要求吗？</p><p><b>对方分身</b>　还需要本人确认。通常${person.response}。</p></details>`;
+      $("details p", card).textContent = "我的分身　" + data.goal + "。请介绍服务、交付和报价。";
+      $("button", card).onclick = closeDelegate;
+      report.append(card);
+    }
+    const edit = document.createElement("button");
+    edit.className = "delegate-primary";
+    edit.textContent = "调整要求，重新询问";
+    edit.onclick = showForm;
+    report.append(edit);
+    $(".delegate-panel").scrollTop = 0;
+  }
+  function showForm() {
+    $("#delegate-title").textContent = "替我了解一下";
+    form.hidden = false;
+    report.hidden = true;
+    $(".delegate-panel").scrollTop = 0;
+  }
+  function openDelegate(event) {
+    opener = event.currentTarget;
+    const all = opener.id === "delegate-all";
+    activeKey = all ? taskKey() : state.providerId;
+    const saved = reports.get(activeKey);
+    goal.value = saved?.goal ?? (all || state.providerReturn === "discover" && taskPeople.includes(state.providerId) ? taskGoal : "");
+    budget.value = saved && saved.limit !== Infinity ? saved.limit : "";
+    $("#delegate-people").innerHTML = (all ? taskPeople : [state.providerId]).map(id => {
+      const p = providers[id];
+      return `<label><img src="${p.image}" alt="">${p.name}<select aria-label="${p.name}的服务" data-id="${id}">${p.services.map((s,i) => `<option value="${i}">${s[0]} ${s[4]}</option>`).join("")}${all ? '<option value="">跳过此人</option>' : ""}</select></label>`;
+    }).join("");
+    if (saved) $$("select", form).forEach(s => s.value = saved.choices[s.dataset.id]);
+    delegate.hidden = false;
+    $(".app-content").inert = true;
+    saved ? showReport(saved) : showForm();
+    $(".sheet-close", delegate).focus();
+  }
+  form.onsubmit = event => {
+    event.preventDefault();
+    const choices = {}, rows = [];
+    for (const select of $$("select", form)) {
+      const person = providers[select.dataset.id];
+      choices[person.id] = select.value;
+      if (!select.value) continue;
+      const service = person.services[select.value];
+      rows.push({person, service, price:Number(service[4].replace(/[¥,]/g,""))});
+    }
+    if (!rows.length) return showToast("请至少选择一位服务者");
+    if (!goal.value.trim()) return goal.focus();
+    const data = {choices, rows, goal:goal.value.trim(), limit:budget.value === "" ? Infinity : Number(budget.value)};
+    reports.set(activeKey, data);
+    updateDelegateButtons();
+    showReport(data);
+  };
+  $("#delegate-all").onclick = $("#delegate-one").onclick = openDelegate;
+  $$(".sheet-scrim, .sheet-close", delegate).forEach(button => button.onclick = closeDelegate);
+  window.addEventListener("hashchange", () => { if (!delegate.hidden) closeDelegate(); });
+  document.addEventListener("click", event => {
+    if (event.target.closest("[data-provider-id]")) updateDelegateButtons();
+  });
 
   $("#ai-search-form").addEventListener("submit", (event) => {
     event.preventDefault();
@@ -789,6 +878,7 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    if (!delegate.hidden) return closeDelegate();
     if (!cardSheet.hidden) cardSheet.hidden = true;
     else if (!taskSheet.hidden) taskSheet.hidden = true;
     else if (!agentSheet.hidden) closeAgentSheet();

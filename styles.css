@@ -297,7 +297,30 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .handoff-label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
 .handoff-label > span { display: flex; align-items: center; gap: 5px; font-size: 8px; font-weight: 700; }
 .handoff-label > span i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-.handoff-label > small { color: var(--muted); font-size: 6px; }
+.handoff-label > small { color: var(--muted); font-size: 8px; }
+.handoff-label { flex-wrap: wrap; gap: 4px; }
+.handoff-label > span { font-size: 11px; }
+.delegate-trigger, .delegate-primary { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:44px; padding:8px 12px; background:var(--ink); color:white; border-radius:14px; font-weight:650; font-size:12px; }
+.delegate-trigger { margin:10px 0 12px; }
+#delegate-one { width:calc(100% - 40px); margin:10px auto; }
+.delegate-trigger svg { margin-left:auto; color:var(--lime); width:16px; }
+.delegate-trigger img, .delegate-panel img { width:30px; height:30px; object-fit:cover; border-radius:50%; background:#e2d2eb; }
+#delegate .delegate-panel { max-height:90%; overflow:auto; padding:20px 18px max(24px,env(safe-area-inset-bottom)); font-size:12px; line-height:1.6; }
+.delegate-panel header, #delegate-people label, #delegate-report article button { display:flex; align-items:center; gap:9px; }
+.delegate-panel header img { width:42px; height:42px; }
+.delegate-panel h2 { margin:0; font-size:19px; }
+.delegate-panel header button, .delegate-panel strong { margin-left:auto; }
+.delegate-panel small, .delegate-panel p { color:var(--ink-2); }
+#delegate-people, #delegate-report article { margin:14px 0; padding:10px; background:#f4f6ed; border-radius:16px; }
+#delegate-people label { min-height:48px; white-space:nowrap; font-weight:600; }
+#delegate-people select { flex:1; min-width:0; margin-left:auto; max-width:62%; background:transparent; border:0; font:inherit; font-weight:400; color:var(--green); }
+#delegate-form > label { display:block; margin-top:12px; font-weight:600; }
+#delegate-form textarea, #delegate-form input { display:block; width:100%; padding:10px; border:1px solid var(--line); border-radius:12px; margin-top:5px; background:white; font:inherit; font-weight:400; resize:vertical; }
+#delegate-report article button { width:100%; background:transparent; padding:0 0 8px; font-size:14px; }
+#delegate-report article svg { width:14px; }
+#delegate-report summary { cursor:pointer; padding:8px 0 2px; color:var(--green); }
+#delegate-report details p { padding:9px; border-radius:12px; background:white; overflow-wrap:anywhere; }
+#delegate-report details p:nth-of-type(odd) { margin-left:18px; background:#e4f3c6; }
 .handoff-choice-meta { display: flex; align-items: center; justify-content: space-between; margin: 0 1px 7px; color: var(--ink-2); font-size: 6px; font-weight: 700; }
 .handoff-choice-meta small { color: var(--muted); font-size: 6px; font-weight: 500; }
 .handoff-candidates { display: grid; grid-auto-columns: minmax(238px, 88%); grid-auto-flow: column; gap: 8px; overflow-x: auto; margin-right: -12px; padding-right: 12px; scroll-padding-left: 0; scroll-snap-type: x mandatory; scrollbar-width: none; }
