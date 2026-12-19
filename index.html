@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>有人｜先交给 Agent，真人按需加入</title>
-    <link rel="stylesheet" href="styles.css?v=reply-post" />
+    <link rel="stylesheet" href="styles.css?v=quickpost" />
   </head>
   <body>
     <svg class="svg-sprite" aria-hidden="true">
@@ -83,11 +83,12 @@
                     <button class="inline-person" data-go="provider" data-provider-id="lan"><img src="assets/avatar-lan.svg" alt="阿岚" /><span><b>阿岚 <i>✓</i></b><small>品牌设计师 · 4.95 分</small></span><em>适合度 94%</em><svg><use href="#i-chevron"></use></svg></button>
                   </div>
                 </div>
-                <button type="button" id="post-task" aria-haspopup="dialog">
+                <button type="button" id="post-task">
                   <svg><use href="#i-compass"/></svg>
-                  <span><b>发布到广场</b><small>将这次提问转为草稿，确认后再发布</small></span>
+                  <span><b>发布到广场</b><small>一键发布本次提问 · 仅本机可见</small></span>
                   <svg><use href="#i-chevron"/></svg>
                 </button>
+                <div id="task-posted" hidden role="status"><span>✓ 已发布到广场</span><button id="view-post">查看</button><button id="undo-post">撤回</button></div>
               </article>
             </section>
           </div>
@@ -222,6 +223,6 @@
       </div>
       <div class="app-toast" id="toast" role="status"><span>✓</span><b>已保存</b></div>
     </div>
-    <script src="app.js?v=reply-post"></script>
+    <script src="app.js?v=quickpost"></script>
   </body>
 </html>

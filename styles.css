@@ -526,6 +526,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 #post-task span { display:grid; gap:3px; flex:1; font-size:12px; }
 #post-task small { color:var(--muted); font-size:10px; }
 #post-task svg:last-child { width:14px; color:var(--muted); }
+#task-posted { display:flex; align-items:center; margin:10px 0 0 43px; color:var(--green); font-size:12px; min-height:58px; }
+#task-posted span { margin-right:auto; }
+#task-posted button { padding:0 9px; min-height:44px; font-size:12px; background:transparent; color:inherit; }
+#task-posted #undo-post { color:var(--muted); }
 .post-board article { border:1px solid var(--line); border-radius:18px; background:var(--surface); margin-top:12px; padding:14px; font-size:13px; overflow-wrap:anywhere; }
 .post-board header, .post-board footer, .post-panel header { display:flex; align-items:center; gap:8px; }
 .post-board img { width:32px; height:32px; border-radius:50%; background:#e4e3ef; object-fit:cover; }

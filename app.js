@@ -293,6 +293,7 @@
     const taskMatch = peopleForTask.find((item) => item.match.test(clean));
     taskPeople = taskMatch.candidates.map(item => item.id);
     taskGoal = clean;
+    syncTaskPost();
     updateDelegateButtons();
     const candidates = taskMatch.candidates.map((candidate) => ({ ...providers[candidate.id], fit: candidate.fit }));
     $("#instruction-echo").textContent = clean;
@@ -466,6 +467,7 @@
     if (Array.isArray(saved)) posts = saved.filter(p => p && typeof p.body === "string" && !p.id);
   } catch {}
   function savePosts() {
+    syncTaskPost();
     try { localStorage.setItem(storageKey, JSON.stringify(posts)); return true; }
     catch { return false; }
   }
@@ -485,21 +487,14 @@
       $("footer span",card).textContent = [mode,when].filter(Boolean).join(" · ");
       const action = $("button",card);
       board.append(card);
-      if (id && kind === "offer") {
+      if (id) {
         action.textContent = "查看主页";
         card.dataset.go = "provider";
         card.dataset.providerId = id;
         continue;
       }
-      action.textContent = id ? "我能帮忙" : "下架";
+      action.textContent = "下架";
       action.onclick = () => {
-        if (id) {
-          openPost("offer", "关于「" + body + "」我可以提供：");
-          fields.topic.value = topic;
-          fields.mode.value = mode;
-          fields.when.value = when;
-          return;
-        }
         if (!confirm("确认下架这条广场发布？")) return;
         posts = posts.filter(item => item !== post);
         showToast(savePosts() ? "已下架" : "仅本次会话下架");
@@ -538,10 +533,8 @@
     postForm.reset();
     fields.kind.value = kind;
     fields.body.value = body;
-    const local = /看房|陪同|到场|上门/.test(body);
-    fields.mode.value = local ? "线下" : "均可";
-    const category = local ? "本地" : /简历|面试|求职/.test(body) ? "职业" : /产品|创业/.test(body) ? "产品" : "";
-    fields.topic.value = topics.find(b => state.route === "plaza" ? b.textContent === state.plazaTopic : b.dataset.plazaFilter === category)?.textContent || "其他";
+    fields.mode.value = "均可";
+    fields.topic.value = state.plazaTopic || "其他";
     fields.body.setCustomValidity("");
     refreshPost();
     postSheet.hidden = false;
@@ -557,7 +550,35 @@
   postForm.onchange = refreshPost;
   fields.body.oninput = () => fields.body.setCustomValidity("");
   $("#post-open").onclick = () => openPost(feed);
-  $("#post-task").onclick = () => openPost("need", taskGoal);
+  const currentTaskPost = () => posts.find(p => p.fromTask && p.body === taskGoal);
+  function syncTaskPost() {
+    const published = Boolean(currentTaskPost());
+    $("#post-task").hidden = published;
+    $("#task-posted").hidden = !published;
+  }
+  $("#post-task").onclick = () => {
+    if (!taskGoal || currentTaskPost()) return;
+    const local = /看房|陪同|到场|上门/.test(taskGoal);
+    const category = local ? "本地" : /简历|面试|求职/.test(taskGoal) ? "职业" : /产品|创业/.test(taskGoal) ? "产品" : /设计|摄影/.test(taskGoal) ? "创意" : /内容|品牌/.test(taskGoal) ? "内容" : "";
+    const topic = topics.find(b => b.dataset.plazaFilter === category)?.textContent || "其他";
+    posts.unshift({fromTask:true, kind:"need", body:taskGoal, topic, mode:local ? "线下" : "均可", amount:"", when:""});
+    const persisted = savePosts();
+    setFeed("need");
+    showToast(persisted ? "已发布到本机广场" : "仅本次会话可见");
+  };
+  $("#view-post").onclick = () => {
+    setFeed("need");
+    location.hash = "plaza";
+    const index = posts.filter(p => p.kind === "need").indexOf(currentTaskPost());
+    requestAnimationFrame(() => board.children[index]?.scrollIntoView({block:"center"}));
+  };
+  $("#undo-post").onclick = () => {
+    const post = currentTaskPost();
+    if (!post) return;
+    posts = posts.filter(item => item !== post);
+    showToast(savePosts() ? "已撤回" : "仅本次会话撤回");
+    filterPlaza();
+  };
   $$("button.sheet-close, .sheet-scrim",postSheet).forEach(b => b.onclick = closePost);
   window.addEventListener("hashchange", () => { if (!postSheet.hidden) closePost(); });
   postForm.onsubmit = event => {
